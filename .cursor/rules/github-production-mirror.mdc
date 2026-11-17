@@ -1,0 +1,22 @@
+---
+description: How to mirror ao-quill.wiki into the public GitHub production submodule and tag versions
+alwaysApply: true
+---
+
+# GitHub production mirror (wiki)
+
+- Public publish target: `production/agentic-orchestration-quill.wiki` (submodule → `zlatko-lakisic/agentic-orchestration-quill.wiki`).
+- Mirror **tracked** parent files only. Exclude `production/` and `.gitmodules`.
+- Never copy `production/` into the submodule — that nests the submodule inside itself.
+
+## Release flow
+
+1. Sync tracked files (minus `production/`, `.gitmodules`) into the submodule.
+2. Commit in the submodule on `master`.
+3. Annotated tag `vX.Y.Z`, push branch + tag.
+4. Do **not** use `gh release` — wiki remotes are not normal GitHub repos for Releases.
+5. Update the parent submodule pointer on a feature branch and open a PR (never commit straight to `main`).
+
+## Twin code repo
+
+`ao-quill` mirrors into `production/agentic-orchestration-quill` and publishes with `gh release create`.
